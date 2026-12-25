@@ -1,28 +1,48 @@
-# Cow wisdom web server
+---
 
-## Prerequisites
+# Implementation Details
 
-```
-sudo apt install fortune-mod cowsay -y
-```
+## Technologies Used
+- Docker
+- Kubernetes
+- Python
+- GitHub Actions
+- Docker Hub
+- TLS/HTTPS
 
-## How to use?
+## Docker Implementation
+- Created Dockerfile.
+- Built Docker image.
+- Ran Wisecow application in a Docker container.
+- Exposed application on port 4499.
 
-1. Run `./wisecow.sh`
-2. Point the browser to server port (default 4499)
+## Kubernetes Implementation
+- Created Deployment and Service manifests.
+- Deployed Wisecow application.
+- Verified running pods.
+- Configured Kubernetes Ingress.
 
-## What to expect?
-![wisecow](https://github.com/nyrahul/wisecow/assets/9133227/8d6bfde3-4a5a-480e-8d55-3fef60300d98)
+## HTTPS/TLS Configuration
+- Created TLS secret.
+- Configured secure Ingress routing.
 
-# Problem Statement
-Deploy the wisecow application as a k8s app
+## Python Automation
+- Implemented health_checker.py to verify application availability.
+- Implemented log_analyzer.py to analyze application logs.
 
-## Requirement
-1. Create Dockerfile for the image and corresponding k8s manifest to deploy in k8s env. The wisecow service should be exposed as k8s service.
-2. Github action for creating new image when changes are made to this repo
-3. [Challenge goal]: Enable secure TLS communication for the wisecow app.
+## CI/CD Implementation
+- Configured GitHub Actions.
+- Automated Docker image build and publishing.
+- Successfully executed workflow runs.
 
-## Expected Artifacts
-1. Github repo containing the app with corresponding dockerfile, k8s manifest, any other artifacts needed.
-2. Github repo with corresponding github action.
-3. Github repo should be kept private and the access should be enabled for following github IDs: nyrahul
+## Validation
+- Application returned HTTP 200.
+- Kubernetes pod running successfully.
+- Python scripts executed successfully.
+- GitHub Actions workflows completed successfully.
+
+## GitHub Repository
+https://github.com/Swati-Kupati/First_repo
+
+## Conclusion
+Successfully implemented the Wisecow DevOps assessment using Docker, Kubernetes, Python automation, GitHub Actions CI/CD, and HTTPS/TLS.
