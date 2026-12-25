@@ -26,3 +26,8 @@ desktop.ini
 # Temporary files
 *.tmp
 *.bak
+*.key
+*.pfx
+*.crt
+*.pem
+extract_key.py
