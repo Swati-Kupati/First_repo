@@ -32,4 +32,4 @@ jobs:
         with:
           context: .
           push: ${{ github.event_name == 'push' }}
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/wisecow:latest
+          tags: swatikupati9/wisecow:latest
