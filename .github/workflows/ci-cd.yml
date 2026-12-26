@@ -29,4 +29,24 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/wisecow:latest
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/wisecow:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/wisecow:${{ github.sha }}
+
+  deploy-to-kubernetes:
+    runs-on: self-hosted
+    needs: build-and-push
+
+    steps:
+      - name: Verify Kubernetes connection
+        run: kubectl get nodes
+        shell: powershell
+
+      - name: Deploy Wisecow to Kubernetes
+        run: |
+          kubectl set image deployment/wisecow-deployment wisecow=${{ secrets.DOCKERHUB_USERNAME }}/wisecow:${{ github.sha }}
+        shell: powershell
+
+      - name: Verify deployment rollout
+        run: kubectl rollout status deployment/wisecow-deployment --timeout=180s
+        shell: powershell
